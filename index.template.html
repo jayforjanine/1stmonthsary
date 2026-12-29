@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 1st Monthsary, Janine ♥ | Dec 30, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+/*__STYLES__*/
+  </style>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Title Screen Overlay -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-card">
+      <div class="intro-badge">December 30, 2026 • 1st Monthsary</div>
+      <h1 class="intro-title">Our Quiet Classroom,<br />Just You &amp; Me ♥</h1>
+      <p class="intro-subtitle">
+        Happy 1st Monthsary, <strong>Janine</strong> (my langlang). I decorated this sunlit classroom with tulips, roses, hanging hearts, and a sealed letter waiting right in the middle of the table for you.
+      </p>
+      <div class="intro-controls-preview">
+        <div class="intro-tip">
+          <strong>Walk &amp; Look</strong>
+          WASD / Arrows / Click floor • Drag to look around
+        </div>
+        <div class="intro-tip">
+          <strong>Envelope &amp; Flowers</strong>
+          Click the wax-sealed letter or any bouquet on the table
+        </div>
+        <div class="intro-tip">
+          <strong>Talk With Me</strong>
+          Open Chat to send any message &amp; get my reply
+        </div>
+        <div class="intro-tip">
+          <strong>Slow Dance</strong>
+          Hold hands &amp; sway beneath the hanging hearts
+        </div>
+      </div>
+      <button type="button" id="enter-btn" class="btn-primary">
+        Enter Our Classroom ♥
+      </button>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="hud-pill hud-brand">
+      <span class="hud-brand-title">Happy 1st Monthsary, Janine ♥</span>
+      <span class="hud-brand-sub">Dec 30, 2026 • Only You &amp; Me</span>
+    </div>
+    <div class="hud-actions-right">
+      <button type="button" id="btn-pov" class="icon-btn" title="Switch 1st / 3rd Person (V)">🎥 3rd Person</button>
+      <button type="button" id="btn-music" class="icon-btn is-active" title="Toggle romantic piano waltz">🎵 Music: On</button>
+      <button type="button" id="btn-edit" class="icon-btn" title="Personalize sender name or letter">✏️ Edit Letter</button>
+    </div>
+  </header>
+
+  <!-- Crosshair (1st Person) -->
+  <div id="crosshair" class="crosshair"></div>
+
+  <!-- Floating 3D Speech Bubble -->
+  <div id="speech-bubble" class="speech-bubble-3d">
+    <div id="speech-speaker" class="speech-bubble-speaker">Jay ♥</div>
+    <div id="speech-text"></div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <!-- Unified Bottom Controls Stack (Zero Overlap!) -->
+  <div class="bottom-stack">
+    <button type="button" id="interact-prompt" class="interact-prompt">
+      <span class="interact-key">E</span>
+      <span id="interact-label">Open My 1st Monthsary Letter ✉️</span>
+    </button>
+
+    <div id="dance-bar" class="dance-bar">
+      <button type="button" id="dance-twirl" class="dance-chip">✨ Twirl Janine</button>
+      <button type="button" id="dance-closer" class="dance-chip">🫂 Pull Closer</button>
+      <button type="button" id="dance-kiss" class="dance-chip">😘 Forehead Kiss</button>
+      <button type="button" id="dance-cam" class="dance-chip">🎥 Orbit</button>
+      <button type="button" id="dance-stop" class="dance-chip">Stop Dancing</button>
+    </div>
+
+    <nav class="hud-bottom" aria-label="Classroom interactions">
+      <button type="button" id="dock-letter" class="dock-btn">✉️ Open Letter</button>
+      <button type="button" id="dock-talk" class="dock-btn">💬 Talk to Me</button>
+      <button type="button" id="dock-dance" class="dock-btn">💃 Slow Dance</button>
+      <button type="button" id="dock-hug" class="dock-btn">🫂 Hug</button>
+      <button type="button" id="dock-kiss" class="dock-btn">😘 Kiss</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Virtual Thumbstick -->
+  <div id="touch-joystick" class="touch-joystick" aria-hidden="true">
+    <div id="touch-knob" class="touch-knob"></div>
+  </div>
+
+  <!-- Chat / Communication Panel -->
+  <aside id="chat-panel" class="chat-panel" aria-label="Talk with your boyfriend">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <span class="status-dot"></span>
+        <span id="chat-header-name">Talking With Jay ♥</span>
+      </div>
+      <button type="button" id="chat-close" class="chat-close" aria-label="Close chat">✕</button>
+    </div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-suggestions">
+      <button type="button" class="suggestion-pill" data-msg="Happy 1st monthsary langlang!">Happy 1st monthsary!</button>
+      <button type="button" class="suggestion-pill" data-msg="Unta dli ka mag bago 🥺🫶">Unta dli ka mag bago 🥺</button>
+      <button type="button" class="suggestion-pill" data-msg="I love you so much lablab!">I love you lablab!</button>
+      <button type="button" class="suggestion-pill" data-msg="Thank you for the tulips and roses!">Love the flowers 🌷</button>
+      <button type="button" class="suggestion-pill" data-msg="Slow dance with me honey?">Slow dance? 💃</button>
+    </div>
+    <form id="chat-form" class="chat-form">
+      <input
+        id="chat-input"
+        class="chat-input"
+        type="text"
+        placeholder="Say anything to me, Janine..."
+        autocomplete="off"
+      />
+      <button type="submit" class="chat-send">Send</button>
+    </form>
+  </aside>
+
+  <!-- Envelope & Letter Modal -->
+  <div id="letter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="1st Monthsary Letter">
+    <div class="envelope-stage">
+      <div id="envelope-wrapper" class="envelope-wrapper" title="Click to break the wax seal and open">
+        <div class="envelope-back"></div>
+        <div class="envelope-front-pocket"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-wax-seal">♥</div>
+        <div class="envelope-address">For My Langlang, Janine ♥</div>
+      </div>
+      <div id="envelope-hint" class="envelope-hint">✨ Tap the crimson heart seal to open my letter ✨</div>
+
+      <article id="letter-paper" class="letter-paper">
+        <div class="letter-tabs">
+          <button type="button" id="tab-his-letter" class="letter-tab is-active">✉️ My Letter For You</button>
+          <button type="button" id="tab-her-letter" class="letter-tab">💌 Your Letter To Me</button>
+        </div>
+        <div id="letter-date" class="letter-date">December 30, 2026 • 1st Monthsary</div>
+        <h2 id="letter-heading" class="letter-heading">For My Langlang, Janine</h2>
+        <div id="letter-body" class="letter-body"></div>
+        <div id="letter-signature" class="letter-signature"></div>
+        <div class="letter-footer-actions">
+          <button type="button" id="letter-close" class="btn-soft">Back to Classroom</button>
+          <button type="button" id="letter-dance-btn" class="btn-primary" style="padding: 10px 20px; font-size: 13px;">
+            Slow Dance With Me 💃♥
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Customize Letter Modal -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Personalize Letter">
+    <div class="custom-box">
+      <h3>Personalize Your Letter ✏️</h3>
+      <p style="margin: 0 0 12px; font-size: 13px; color: rgba(255,230,236,0.75);">
+        Changes save automatically in your browser before you play or share.
+      </p>
+      <form id="edit-form">
+        <div class="custom-field">
+          <label for="edit-your-name">Your Name / Nickname</label>
+          <input id="edit-your-name" type="text" />
+        </div>
+        <div class="custom-field">
+          <label for="edit-letter-title">Letter Heading</label>
+          <input id="edit-letter-title" type="text" />
+        </div>
+        <div class="custom-field">
+          <label for="edit-letter-body">Your Letter Paragraphs (blank line between paragraphs)</label>
+          <textarea id="edit-letter-body"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+          <button type="button" id="edit-cancel" class="btn-soft">Cancel</button>
+          <button type="submit" class="btn-primary" style="padding: 10px 22px; font-size: 13px;">Save Changes ♥</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+/*__THREE_JS__*/
+  </script>
+  <script>
+/*__APP_SCRIPTS__*/
+  </script>
+</body>
+</html>
